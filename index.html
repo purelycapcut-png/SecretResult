@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secretresult | Fun Result Portal</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f8fafc;
+  background:
+    radial-gradient(ellipse at 50% 0%, #0c2c60 0%, transparent 50%),
+    #020817;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #18345a;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #38bdf8;
+}
+
+.tagline {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.nav {
+  color: #60a5fa;
+  font-size: 14px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 8vw, 72px);
+  margin: 0;
+  letter-spacing: -3px;
+  background: linear-gradient(90deg, #ffffff, #38bdf8, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  letter-spacing: 4px;
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.notice {
+  color: #fbbf24;
+  background: #33240a;
+  border: 1px solid #78551a;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  text-align: center;
+  margin: 20px auto;
+  max-width: 500px;
+}
+
+.search-box {
+  background: rgba(10, 23, 48, .9);
+  border: 1px solid #31588e;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 0 30px rgba(0, 100, 255, .08);
+}
+
+.search-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #17243b;
+  border: 1px solid #405477;
+  border-radius: 12px;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56,189,248,.15);
+}
+
+button {
+  background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  color: white;
+  border: 1px solid #38bdf8;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(14,165,233,.3);
+}
+
+#result {
+  margin-top: 25px;
+}
+
+.result-card {
+  background: linear-gradient(145deg, #0b1d39, #071326);
+  border: 1px solid #168cff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 0 25px rgba(0,110,255,.15);
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-heading {
+  text-align: center;
+  color: #4ade80;
+  font-size: 24px;
+  font-weight: bold;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #31588e;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 0;
+}
+
+.detail-left, .detail-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.value {
+  font-size: 19px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.item {
+  margin-bottom: 20px;
+}
+
+.marks {
+  color: #4ade80;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.bar-bg {
+  height: 12px;
+  background: #142d57;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 20px;
+  transition: width 1s ease;
+}
+
+.message {
+  text-align: center;
+  color: #cbd5e1;
+  font-style: italic;
+  border-top: 1px solid #31588e;
+  padding-top: 18px;
+  font-size: 14px;
+}
+
+.error {
+  text-align: center;
+  padding: 20px;
+  color: #fca5a5;
+  background: #30121b;
+  border: 1px solid #7f1d1d;
+  border-radius: 12px;
+}
+
+footer {
+  border-top: 1px solid #18345a;
+  padding: 22px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media(max-width: 550px) {
+  header {
+    padding: 18px;
+  }
+
+  main {
+    padding: 40px 15px;
+  }
+
+  .hero p {
+    letter-spacing: 2px;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .search-box {
+    padding: 18px;
+  }
+
+  .details {
+    flex-direction: column;
+  }
+
+  .detail-right {
+    border-top: 1px solid #31588e;
+    padding-top: 20px;
+  }
+
+  .result-card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">Secret<span>result</span></div>
+    <div class="tagline">Check Your Result • Anytime, Anywhere</div>
+  </div>
+  <div class="nav">⌂ &nbsp; Home</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Secretresult</h1>
+    <p>YOUR RESULT • OUR PRIORITY</p>
+  </section>
+
+  <div class="notice">
+    FUN DEMO — NOT AN OFFICIAL SCHOOL OR EXAM RESULT
+  </div>
+
+  <section class="search-box">
+    <div class="search-title">
+      🔎 &nbsp; Enter Your Roll Number
+    </div>
+
+    <div class="search-row">
+      <input
+        type="number"
+        id="roll"
+        placeholder="e.g. 143298765"
+      >
+
+      <button onclick="searchResult()">
+        🔍 Search Result
+      </button>
+    </div>
+  </section>
+
+  <div id="result"></div>
+
+</main>
+
+<footer>
+  © Secretresult | Unofficial Fun Demo
+</footer>
+
+<script>
+
+const students = {
+  "143298765": {
+    name: "Manoj Gupta",
+    marks: 18,
+    total: 20
+  },
+
+  "143298766": {
+    name: "Arsh",
+    marks: 0,
+    total: 20
+  },
+
+  "143298767": {
+    name: "Paddan",
+    marks: 20,
+    total: 20
+  }
+};
+
+function searchResult() {
+
+  const roll = document.getElementById("roll").value.trim();
+  const student = students[roll];
+  const resultBox = document.getElementById("result");
+
+  if (!roll) {
+    resultBox.innerHTML =
+      '<div class="error">Please enter a roll number!</div>';
+    return;
+  }
+
+  if (!student) {
+    resultBox.innerHTML =
+      '<div class="error">No demo result found for this roll number.</div>';
+    return;
+  }
+
+  const percentage = (student.marks / student.total) * 100;
+
+  resultBox.innerHTML = `
+    <div class="result-card">
+
+      <div class="result-heading">
+        ✓ &nbsp; Result Found
+      </div>
+
+      <div class="details">
+
+        <div class="detail-left">
+
+          <div class="item">
+            <div class="label">Student Name</div>
+            <div class="value">${student.name}</div>
+          </div>
+
+          <div class="item">
+            <div class="label">Roll Number</div>
+            <div class="value">${roll}</div>
+          </div>
+
+        </div>
+
+        <div class="detail-right">
+
+          <div class="label">Demo Marks</div>
+          <div class="marks">${student.marks} / ${student.total}</div>
+
+          <div class="bar-bg">
+            <div class="bar" style="width:${percentage}%"></div>
+          </div>
+
+          <div class="label" style="margin-top:10px">
+            ${percentage}% (Demo)
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="message">
+        This is a fun demo, not an official result.
+      </div>
+
+    </div>
+  `;
+}
+
+document.getElementById("roll").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    searchResult();
+  }
+});
+
+</script>
+
+</body>
+</html>
